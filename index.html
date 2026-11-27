@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reelab GDL · Edición de reels para negocios</title>
+<meta name="description" content="Edición de reels, TikToks y Shorts para negocios en Guadalajara. Tú grabas con tu celular y te lo entregamos listo. Tu primer video de muestra, gratis.">
+<meta name="theme-color" content="#0a0a0f">
+<meta property="og:title" content="Reelab GDL · Videos que detienen el scroll">
+<meta property="og:description" content="Edición de reels para negocios. Tu primer video de muestra, gratis.">
+<meta property="og:image" content="https://thecrablion.github.io/reelab/og.jpg">
+<meta property="og:url" content="https://thecrablion.github.io/reelab/">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232f6bff'/%3E%3Cstop offset='.55' stop-color='%238b3dff'/%3E%3Cstop offset='1' stop-color='%23ff3d9a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M26 20l18 12-18 12z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#0a0a0f;--card:#14141c;--line:#262633;--ink:#f4f4f8;--soft:#a3a3b5;--blue:#2f6bff;--violet:#8b3dff;--pink:#ff3d9a;--cyan:#3de8ff;--grad:linear-gradient(120deg,var(--blue),var(--violet) 55%,var(--pink));--wa:#25d366}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+/* header */
+.top{display:flex;align-items:center;gap:10px;padding:14px 0}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--grad);display:grid;place-items:center;flex:none}
+.logo svg{width:16px;height:16px}
+.brand{font-weight:800;letter-spacing:.04em}
+.brand small{display:block;font-size:10px;letter-spacing:.18em;color:var(--soft);font-weight:600}
+.top a.fb{margin-left:auto;font-size:13px;color:var(--soft);text-decoration:none;border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+/* hero */
+.hero{padding:18px 0 8px;display:grid;gap:22px;align-items:center}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
+h1{font-size:clamp(34px,9vw,58px);line-height:1.02;letter-spacing:-.03em;margin:8px 0 12px}
+h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--soft);font-size:17px;max-width:520px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px}
+.btn.wa{background:var(--wa);color:#052e14}
+.btn.ghost{border:1px solid var(--line)}
+.btn svg{width:18px;height:18px}
+.tile.heroVid{justify-self:center;width:min(240px,62vw);box-shadow:0 0 0 1px rgba(139,61,255,.5),0 20px 60px -10px rgba(139,61,255,.45)}
+/* chips */
+.chips{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 75%,transparent);display:flex;gap:8px;overflow-x:auto;padding:14px 16px 16px;margin:20px -16px 0;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--soft);border-radius:999px;padding:8px 16px;font:600 14px system-ui,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr);gap:16px}}
+@media(min-width:900px){.grid{grid-template-columns:repeat(4,1fr)}.hero{grid-template-columns:1fr auto}}
+.tile{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer;padding:0;color:inherit;text-align:left;font:inherit;width:100%}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile .cap{position:absolute;inset:auto 0 0 0;padding:28px 10px 10px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.tile .cat{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
+.tile .t{font-weight:700;font-size:14px;line-height:1.2}
+.tile .play{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.5);display:grid;place-items:center;backdrop-filter:blur(4px)}
+.tile .play svg{width:11px;height:11px;margin-left:2px}
+.tile.soon{cursor:default;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;text-align:center;padding:14px;border-style:dashed;background:repeating-linear-gradient(135deg,#12121a,#12121a 10px,#16161f 10px,#16161f 20px)}
+.tile.soon .badge{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--grad)}
+.tile.soon .t{font-size:13px}
+.tile.soon p{font-size:12px;color:var(--soft)}
+[hidden]{display:none!important}
+/* sections */
+section{padding:44px 0 0}
+h2{font-size:clamp(24px,6vw,34px);letter-spacing:-.02em;line-height:1.1;margin-bottom:6px}
+.sub{color:var(--soft);margin-bottom:18px}
+.steps{display:grid;gap:10px}
+@media(min-width:640px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.step b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--grad);margin-bottom:10px}
+.step h3{font-size:17px;margin-bottom:4px}
+.step p{color:var(--soft);font-size:14px}
+.inc{display:flex;flex-wrap:wrap;gap:8px}
+.inc span{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600}
+.inc span::before{content:"✓ ";color:var(--cyan)}
+.cta{margin-top:44px;border-radius:22px;padding:28px 22px;background:var(--grad);text-align:center}
+.cta h2{color:#fff}
+.cta p{color:rgba(255,255,255,.88);margin:6px auto 18px;max-width:420px}
+.cta .btn.wa{background:#fff;color:#111}
+footer{color:var(--soft);font-size:12px;text-align:center;padding:28px 16px 8px}
+/* sticky WhatsApp bar (mobile) */
+.bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;display:flex;justify-content:center}
+.bar .btn{width:100%;max-width:420px;justify-content:center;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+/* viewer */
+.viewer{position:fixed;inset:0;z-index:50;background:#000;display:flex;flex-direction:column}
+.viewer video{flex:1;min-height:0;width:100%;object-fit:contain;background:#000}
+.vbar{display:flex;align-items:center;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#0a0a0f}
+.vbar .info{flex:1;min-width:0}
+.vbar .cat{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
+.vbar .t{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vbar .d{font-size:12px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#14141c;color:#fff;display:grid;place-items:center;cursor:pointer}
+.ib svg{width:18px;height:18px}
+.close{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:2;background:rgba(0,0,0,.55)}
+.vbar .btn.wa{padding:10px 14px;font-size:13px}
+.note{font-size:11px;color:var(--soft);margin-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="top">
+  <div class="logo" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z" fill="#fff"/></svg></div>
+  <div class="brand">REELAB <small>VIDEO EDITING · GDL</small></div>
+  <a class="fb" href="https://www.facebook.com/profile.php?id=61596196556537" target="_blank" rel="noopener">Facebook</a>
+ </header>
+
+ <div class="hero">
+  <div>
+   <div class="kicker">Edición de reels para negocios</div>
+   <h1>Videos que <span>detienen el scroll</span></h1>
+   <p class="lead">Tú grabas con tu celular y te lo entregamos listo para publicar: subtítulos, cortes al ritmo, motion graphics y gancho en 3 segundos.</p>
+   <div class="btns">
+    <a class="btn wa js-wa" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Video de muestra gratis</a>
+    <a class="btn ghost" href="#trabajos">Ver trabajos</a>
+   </div>
+  </div>
+  <button class="tile heroVid" id="hero" aria-label="Reproducir presentación de Reelab"></button>
+ </div>
+
+ <nav class="chips" id="chips" aria-label="Filtrar trabajos"></nav>
+ <div class="grid" id="trabajos"></div>
+ <p class="note">Las marcas que aparecen en las muestras son de ejemplo, creadas para este portafolio.</p>
+
+ <section>
+  <h2>Así trabajamos</h2>
+  <p class="sub">Sin equipo caro ni productora.</p>
+  <div class="steps">
+   <div class="step"><b>1</b><h3>Tú grabas</h3><p>Con tu celular, en vertical, donde estés. No necesitas equipo profesional.</p></div>
+   <div class="step"><b>2</b><h3>Nos lo mandas</h3><p>Por WhatsApp o Drive, tal cual: con errores, pausas y repeticiones.</p></div>
+   <div class="step"><b>3</b><h3>Lo recibes listo</h3><p>Editado y en formato para Reels, TikTok y Shorts, listo para publicar.</p></div>
+  </div>
+ </section>
+
+ <section>
+  <h2>Qué incluye cada video</h2>
+  <p class="sub">Lo que hace que la gente se quede viendo.</p>
+  <div class="inc"><span>Gancho en 3 segundos</span><span>Subtítulos dinámicos</span><span>Cortes al ritmo</span><span>Motion graphics</span><span>Música y efectos de sonido</span><span>Audio nivelado</span><span>Formato vertical 9:16</span></div>
+ </section>
+
+ <div class="cta">
+  <h2>Tu primer video, gratis</h2>
+  <p>Mándanos una grabación de tu negocio y te la regresamos editada. Sin compromiso.</p>
+  <a class="btn wa js-wa" href="#">Escríbenos por WhatsApp</a>
+ </div>
+ <footer>Reelab GDL · Guadalajara, Jalisco · WhatsApp 341 102 9226</footer>
+</div>
+
+<div class="bar"><a class="btn wa js-wa" href="#">Pide tu video de muestra gratis</a></div>
+
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="Video">
+ <button class="ib close" id="vClose" aria-label="Cerrar"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+ <video id="vVid" playsinline controls preload="none"></video>
+ <div class="vbar">
+  <button class="ib" id="vPrev" aria-label="Anterior"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="info"><div class="cat" id="vCat"></div><div class="t" id="vT"></div><div class="d" id="vD"></div></div>
+  <a class="btn wa" id="vWa" href="#">Quiero uno así</a>
+  <button class="ib" id="vNext" aria-label="Siguiente"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M9 5l7 7-7 7"/></svg></button>
+ </div>
+</div>
+
+<script>
+const WA="523411029226";
+const wa=t=>"https://wa.me/"+WA+"?text="+encodeURIComponent(t);
+// cat: producto | sinrostro | motion | camara.  soon:true = aún sin video
+const V=[
+ {id:"07-cafe-producto",cat:"producto",t:"Comercial de café",d:"Producto cinematográfico: luz, cámara y ritmo de comercial"},
+ {id:"08-tenis-promo",cat:"producto",t:"Promo de tenis",d:"Cortes al ritmo y diseño sonoro"},
+ {id:"09-app-barberia",cat:"producto",t:"App de citas",d:"Promo de producto digital con la app en pantalla"},
+ {id:"10-restaurante-promo",cat:"producto",t:"Promo de restaurante",d:"Voz, cortinillas animadas y promoción"},
+ {id:"11-errores-negocio",cat:"sinrostro",t:"3 errores de negocio",d:"Video narrado con imágenes y subtítulos"},
+ {id:"12-embudo-ventas",cat:"sinrostro",t:"Embudo de ventas",d:"Explicativo en papel recortado"},
+ {id:"13-reels-pizarra",cat:"sinrostro",t:"Por qué hacer reels",d:"Explicativo estilo pizarra"},
+ {id:"14-antes-y-ahora",cat:"sinrostro",t:"Antes y ahora",d:"Material de archivo + edición actual"},
+ {id:"15-grafica-ventas",cat:"motion",t:"Gráfica de ventas",d:"Datos animados para tu negocio"},
+ {id:"16-intro-reelab",cat:"motion",t:"Intro de marca",d:"Presentación animada de marca"},
+ {cat:"camara",t:"Subtítulos y zooms",d:"Títulos, zooms e íconos al ritmo de tu voz",soon:1},
+ {cat:"camara",t:"Texto detrás de ti",d:"Palabras gigantes detrás de tu silueta",soon:1},
+ {cat:"camara",t:"Panel de estudio",d:"Tu silueta sobre un escenario que cambia",soon:1},
+ {cat:"camara",t:"Efectos y gráficas",d:"Checklists y gráficas que aparecen mientras hablas",soon:1},
+ {cat:"camara",t:"Reel completo",d:"Efectos que siguen tu cara, música y SFX",soon:1},
+ {cat:"camara",t:"De crudo a listo",d:"Quitamos muletillas y errores, agregamos tarjetas",soon:1}
+];
+const CATS={todos:"Todos",producto:"Producto",sinrostro:"Sin rostro",motion:"Motion",camara:"A cámara"};
+const CATL={producto:"Producto",sinrostro:"Sin rostro",motion:"Motion graphics",camara:"A cámara"};
+const play='<span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z" fill="#fff"/></svg></span>';
+const grid=document.getElementById("trabajos"),chips=document.getElementById("chips");
+const playable=V.filter(v=>!v.soon);
+V.forEach(v=>{
+ const b=document.createElement(v.soon?"div":"button");
+ b.className="tile"+(v.soon?" soon":"");b.dataset.cat=v.cat;
+ if(v.soon){b.innerHTML='<span class="badge">Próximamente</span><div class="t">'+v.t+'</div><p>'+v.d+'</p>'}
+ else{b.setAttribute("aria-label","Ver "+v.t);
+  b.innerHTML='<img src="posters/'+v.id+'.webp" alt="" loading="lazy" decoding="async" width="360" height="640">'+play+'<div class="cap"><div class="cat">'+CATL[v.cat]+'</div><div class="t">'+v.t+'</div></div>';
+  b.onclick=()=>open(playable.indexOf(v))}
+ grid.appendChild(b)});
+Object.entries(CATS).forEach(([k,l],i)=>{
+ const c=document.createElement("button");c.className="chip";c.textContent=l;c.setAttribute("aria-pressed",i?"false":"true");
+ c.onclick=()=>{chips.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===c));
+  grid.querySelectorAll(".tile").forEach(t=>t.hidden=!(k==="todos"||t.dataset.cat===k))};
+ chips.appendChild(c)});
+// hero
+const H=V.find(v=>v.id==="16-intro-reelab"),hero=document.getElementById("hero");
+hero.innerHTML='<img src="posters/'+H.id+'.webp" alt="" width="360" height="640" fetchpriority="high">'+play+'<div class="cap"><div class="cat">Toca para ver</div><div class="t">Conoce Reelab en 15 s</div></div>';
+hero.onclick=()=>open(playable.indexOf(H));
+document.querySelectorAll(".js-wa").forEach(a=>{a.href=wa("Hola Reelab, quiero mi video de muestra gratis.");a.target="_blank";a.rel="noopener"});
+// viewer
+const vw=document.getElementById("viewer"),vv=document.getElementById("vVid");let cur=0;
+function open(i){cur=(i+playable.length)%playable.length;const v=playable[cur];
+ vv.poster="posters/"+v.id+".webp";vv.src="videos/"+v.id+".mp4";
+ document.getElementById("vCat").textContent=CATL[v.cat];document.getElementById("vT").textContent=v.t;document.getElementById("vD").textContent=v.d;
+ document.getElementById("vWa").href=wa("Hola Reelab, quiero un video como el de «"+v.t+"» para mi negocio.");document.getElementById("vWa").target="_blank";
+ if(vw.hidden){vw.hidden=false;document.body.style.overflow="hidden";history.pushState({v:1},"")}
+ vv.play().catch(()=>{})}
+function close(){vv.pause();vv.removeAttribute("src");vv.load();vw.hidden=true;document.body.style.overflow=""}
+document.getElementById("vClose").onclick=()=>history.back();
+addEventListener("popstate",()=>{if(!vw.hidden)close()});
+document.getElementById("vPrev").onclick=()=>open(cur-1);
+document.getElementById("vNext").onclick=()=>open(cur+1);
+vv.addEventListener("ended",()=>open(cur+1));
+addEventListener("keydown",e=>{if(vw.hidden)return;if(e.key==="Escape")history.back();if(e.key==="ArrowRight")open(cur+1);if(e.key==="ArrowLeft")open(cur-1)});
+let sx=null;vv.addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});
+vv.addEventListener("touchend",e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)open(cur+(dx<0?1:-1));sx=null});
+</script>
+</body>
+</html>
