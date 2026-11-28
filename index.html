@@ -165,16 +165,20 @@ footer a{color:inherit}
 <script>
 const WA="523411029226";
 const wa=t=>"https://wa.me/"+WA+"?text="+encodeURIComponent(t);
-// cat = giro del negocio (comida | productos | servicios | turismo | tips | camara).
+// cat = giro del negocio (belleza | comida | productos | servicios | turismo | tips | camara).
 // Los primeros DEST videos se ven en "Todos"; el resto aparece con "Ver más estilos". soon:1 = aún sin video
-const DEST=12;
+const DEST=16;
 const V=[
+ {id:"32-salon-revista",cat:"belleza",t:"Salón de belleza",d:"Estilo revista de moda con clips reales"},
  {id:"07-cafe-producto",cat:"comida",t:"Comercial de café",d:"Producto cinematográfico: luz, cámara y ritmo de comercial"},
  {id:"17-micheladas-neon",cat:"comida",t:"Promo de bar",d:"Letrero de neón que se enciende al ritmo"},
+ {id:"33-unas-pop",cat:"belleza",t:"Salón de uñas",d:"Comercial pop con cortes al ritmo"},
  {id:"18-serum-vidrio",cat:"productos",t:"Lanzamiento de sérum",d:"Producto 3D en vidrio con luz de estudio"},
  {id:"10-restaurante-promo",cat:"comida",t:"Promo de restaurante",d:"Voz, cortinillas animadas y promoción"},
+ {id:"34-pestanas-suave",cat:"belleza",t:"Estudio de pestañas",d:"Suave y elegante, con destellos"},
  {id:"08-tenis-promo",cat:"productos",t:"Promo de tenis",d:"Cortes al ritmo y diseño sonoro"},
  {id:"24-hotel-serigrafia",cat:"turismo",t:"Hotel en Chapala",d:"Cartel serigrafiado que se imprime en pantalla"},
+ {id:"35-clinica-estetica",cat:"belleza",t:"Clínica estética",d:"Paso a paso de tu valoración, estilo app"},
  {id:"19-rebajas-popart",cat:"productos",t:"Rebajas de boutique",d:"Pop art: tintas, puntos y sellos"},
  {id:"23-pos-keynote",cat:"servicios",t:"Lanzamiento de software",d:"Estilo presentación de tecnología"},
  {id:"09-app-barberia",cat:"servicios",t:"App de citas",d:"Promo de producto digital con la app en pantalla"},
@@ -201,8 +205,8 @@ const V=[
  {cat:"camara",t:"Reel completo",d:"Efectos que siguen tu cara, música y SFX",soon:1},
  {cat:"camara",t:"De crudo a listo",d:"Quitamos muletillas y errores, agregamos tarjetas",soon:1}
 ];
-const CATS={todos:"Todos",comida:"Comida y bebida",productos:"Tiendas y productos",servicios:"Servicios",turismo:"Turismo y talleres",tips:"Tips de negocio",camara:"A cámara"};
-const CATL={comida:"Comida y bebida",productos:"Tiendas y productos",servicios:"Servicios",turismo:"Turismo y talleres",tips:"Tips de negocio",camara:"A cámara"};
+const CATS={todos:"Todos",belleza:"Belleza y salud",comida:"Comida y bebida",productos:"Tiendas y productos",servicios:"Servicios",turismo:"Turismo y talleres",tips:"Tips de negocio",camara:"A cámara"};
+const CATL={belleza:"Belleza y salud",comida:"Comida y bebida",productos:"Tiendas y productos",servicios:"Servicios",turismo:"Turismo y talleres",tips:"Tips de negocio",camara:"A cámara"};
 const play='<span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z" fill="#fff"/></svg></span>';
 const grid=document.getElementById("trabajos"),chips=document.getElementById("chips");
 const playable=V.filter(v=>!v.soon);
