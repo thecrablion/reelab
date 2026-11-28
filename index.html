@@ -38,6 +38,8 @@ h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text
 .btn.ghost{border:1px solid var(--line)}
 .btn svg{width:18px;height:18px}
 .tile.heroVid{justify-self:center;width:min(240px,62vw);box-shadow:0 0 0 1px rgba(139,61,255,.5),0 20px 60px -10px rgba(139,61,255,.45)}
+[hidden]{display:none!important}
+.mas{display:flex;margin:18px auto 0;width:max-content}
 /* chips */
 .chips{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 75%,transparent);display:flex;gap:8px;overflow-x:auto;padding:14px 16px 16px;margin:20px -16px 0;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
@@ -118,7 +120,7 @@ footer{color:var(--soft);font-size:12px;text-align:center;padding:28px 16px 8px}
 
  <nav class="chips" id="chips" aria-label="Filtrar trabajos"></nav>
  <div class="grid" id="trabajos"></div>
- <p class="note">Las marcas que aparecen en las muestras son de ejemplo, creadas para este portafolio.</p>
+ <p class="note">Más de 20 estilos distintos. Las marcas que aparecen en las muestras son de ejemplo, creadas para este portafolio.</p>
 
  <section>
   <h2>Así trabajamos</h2>
@@ -160,18 +162,35 @@ footer{color:var(--soft);font-size:12px;text-align:center;padding:28px 16px 8px}
 <script>
 const WA="523411029226";
 const wa=t=>"https://wa.me/"+WA+"?text="+encodeURIComponent(t);
-// cat: producto | sinrostro | motion | camara.  soon:true = aún sin video
+// cat = giro del negocio (comida | productos | servicios | turismo | tips | camara).
+// Los primeros DEST videos se ven en "Todos"; el resto aparece con "Ver más estilos". soon:1 = aún sin video
+const DEST=12;
 const V=[
- {id:"07-cafe-producto",cat:"producto",t:"Comercial de café",d:"Producto cinematográfico: luz, cámara y ritmo de comercial"},
- {id:"08-tenis-promo",cat:"producto",t:"Promo de tenis",d:"Cortes al ritmo y diseño sonoro"},
- {id:"09-app-barberia",cat:"producto",t:"App de citas",d:"Promo de producto digital con la app en pantalla"},
- {id:"10-restaurante-promo",cat:"producto",t:"Promo de restaurante",d:"Voz, cortinillas animadas y promoción"},
- {id:"11-errores-negocio",cat:"sinrostro",t:"3 errores de negocio",d:"Video narrado con imágenes y subtítulos"},
- {id:"12-embudo-ventas",cat:"sinrostro",t:"Embudo de ventas",d:"Explicativo en papel recortado"},
- {id:"13-reels-pizarra",cat:"sinrostro",t:"Por qué hacer reels",d:"Explicativo estilo pizarra"},
- {id:"14-antes-y-ahora",cat:"sinrostro",t:"Antes y ahora",d:"Material de archivo + edición actual"},
- {id:"15-grafica-ventas",cat:"motion",t:"Gráfica de ventas",d:"Datos animados para tu negocio"},
- {id:"16-intro-reelab",cat:"motion",t:"Intro de marca",d:"Presentación animada de marca"},
+ {id:"07-cafe-producto",cat:"comida",t:"Comercial de café",d:"Producto cinematográfico: luz, cámara y ritmo de comercial"},
+ {id:"17-micheladas-neon",cat:"comida",t:"Promo de bar",d:"Letrero de neón que se enciende al ritmo"},
+ {id:"18-serum-vidrio",cat:"productos",t:"Lanzamiento de sérum",d:"Producto 3D en vidrio con luz de estudio"},
+ {id:"10-restaurante-promo",cat:"comida",t:"Promo de restaurante",d:"Voz, cortinillas animadas y promoción"},
+ {id:"08-tenis-promo",cat:"productos",t:"Promo de tenis",d:"Cortes al ritmo y diseño sonoro"},
+ {id:"24-hotel-serigrafia",cat:"turismo",t:"Hotel en Chapala",d:"Cartel serigrafiado que se imprime en pantalla"},
+ {id:"19-rebajas-popart",cat:"productos",t:"Rebajas de boutique",d:"Pop art: tintas, puntos y sellos"},
+ {id:"23-pos-keynote",cat:"servicios",t:"Lanzamiento de software",d:"Estilo presentación de tecnología"},
+ {id:"09-app-barberia",cat:"servicios",t:"App de citas",d:"Promo de producto digital con la app en pantalla"},
+ {id:"26-floreria-acuarela",cat:"productos",t:"Florería",d:"Acuarela que se pinta en pantalla"},
+ {id:"29-sorteo-gameshow",cat:"comida",t:"Sorteo para seguidores",d:"Concurso animado con personajes"},
+ {id:"12-embudo-ventas",cat:"tips",t:"Embudo de ventas",d:"Explicativo en papel recortado"},
+ {id:"20-contador-excel",cat:"servicios",t:"Despacho contable",d:"Una hoja de Excel que se ordena sola"},
+ {id:"21-lampara-instructivo",cat:"productos",t:"Producto en 3 pasos",d:"Estilo instructivo para tienda en línea"},
+ {id:"22-depa-swiss",cat:"servicios",t:"Depa en venta",d:"Diseño suizo: rejilla y tipografía"},
+ {id:"25-taller-riso",cat:"turismo",t:"Taller de cerámica",d:"Impresión risográfica a 3 tintas"},
+ {id:"28-lavanderia-isometrica",cat:"servicios",t:"Lavandería a domicilio",d:"Cómo funciona tu servicio, en isométrico"},
+ {id:"30-sucursal-noticia",cat:"servicios",t:"Nueva sucursal",d:"Formato noticia con cintillos"},
+ {id:"31-barberia-espia",cat:"servicios",t:"Barbería",d:"Títulos de película de espías de los 60"},
+ {id:"27-curso-plumon",cat:"servicios",t:"Curso para emprendedores",d:"Dibujado con plumón en papel"},
+ {id:"15-grafica-ventas",cat:"comida",t:"Gráfica de ventas",d:"Datos animados para tu negocio"},
+ {id:"11-errores-negocio",cat:"tips",t:"3 errores de negocio",d:"Video narrado con imágenes y subtítulos"},
+ {id:"13-reels-pizarra",cat:"tips",t:"Por qué hacer reels",d:"Explicativo estilo pizarra"},
+ {id:"14-antes-y-ahora",cat:"tips",t:"Antes y ahora",d:"Material de archivo + edición actual"},
+ {id:"16-intro-reelab",cat:"servicios",t:"Intro de marca",d:"Presentación animada de marca"},
  {cat:"camara",t:"Subtítulos y zooms",d:"Títulos, zooms e íconos al ritmo de tu voz",soon:1},
  {cat:"camara",t:"Texto detrás de ti",d:"Palabras gigantes detrás de tu silueta",soon:1},
  {cat:"camara",t:"Panel de estudio",d:"Tu silueta sobre un escenario que cambia",soon:1},
@@ -179,24 +198,31 @@ const V=[
  {cat:"camara",t:"Reel completo",d:"Efectos que siguen tu cara, música y SFX",soon:1},
  {cat:"camara",t:"De crudo a listo",d:"Quitamos muletillas y errores, agregamos tarjetas",soon:1}
 ];
-const CATS={todos:"Todos",producto:"Producto",sinrostro:"Sin rostro",motion:"Motion",camara:"A cámara"};
-const CATL={producto:"Producto",sinrostro:"Sin rostro",motion:"Motion graphics",camara:"A cámara"};
+const CATS={todos:"Todos",comida:"Comida y bebida",productos:"Tiendas y productos",servicios:"Servicios",turismo:"Turismo y talleres",tips:"Tips de negocio",camara:"A cámara"};
+const CATL={comida:"Comida y bebida",productos:"Tiendas y productos",servicios:"Servicios",turismo:"Turismo y talleres",tips:"Tips de negocio",camara:"A cámara"};
 const play='<span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z" fill="#fff"/></svg></span>';
 const grid=document.getElementById("trabajos"),chips=document.getElementById("chips");
 const playable=V.filter(v=>!v.soon);
-V.forEach(v=>{
+let filtro="todos",todo=false;
+V.forEach((v,i)=>{
  const b=document.createElement(v.soon?"div":"button");
- b.className="tile"+(v.soon?" soon":"");b.dataset.cat=v.cat;
+ b.className="tile"+(v.soon?" soon":"");b.dataset.cat=v.cat;b.dataset.extra=(v.soon||i>=DEST)?1:0;
  if(v.soon){b.innerHTML='<span class="badge">Próximamente</span><div class="t">'+v.t+'</div><p>'+v.d+'</p>'}
  else{b.setAttribute("aria-label","Ver "+v.t);
   b.innerHTML='<img src="posters/'+v.id+'.webp" alt="" loading="lazy" decoding="async" width="360" height="640">'+play+'<div class="cap"><div class="cat">'+CATL[v.cat]+'</div><div class="t">'+v.t+'</div></div>';
   b.onclick=()=>open(playable.indexOf(v))}
  grid.appendChild(b)});
+const mas=document.createElement("button");mas.className="btn ghost mas";
+mas.textContent="Ver más estilos ("+(playable.length-DEST)+")";
+mas.onclick=()=>{todo=true;pinta()};grid.after(mas);
+function pinta(){
+ grid.querySelectorAll(".tile").forEach(t=>t.hidden=filtro==="todos"?(!todo&&t.dataset.extra==="1"):t.dataset.cat!==filtro);
+ mas.hidden=filtro!=="todos"||todo}
 Object.entries(CATS).forEach(([k,l],i)=>{
  const c=document.createElement("button");c.className="chip";c.textContent=l;c.setAttribute("aria-pressed",i?"false":"true");
- c.onclick=()=>{chips.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===c));
-  grid.querySelectorAll(".tile").forEach(t=>t.hidden=!(k==="todos"||t.dataset.cat===k))};
+ c.onclick=()=>{chips.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===c));filtro=k;pinta()};
  chips.appendChild(c)});
+pinta();
 // hero
 const H=V.find(v=>v.id==="16-intro-reelab"),hero=document.getElementById("hero");
 hero.innerHTML='<img src="posters/'+H.id+'.webp" alt="" width="360" height="640" fetchpriority="high">'+play+'<div class="cap"><div class="cat">Toca para ver</div><div class="t">Conoce Reelab en 15 s</div></div>';
